@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BookMyShow - Movie Ticket Booking</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="container">
+            <h1 class="logo">🎬 BookMyShow</h1>
+            <div class="nav-links">
+                <a href="#" onclick="showPage('movies')">Movies</a>
+                <a href="#" onclick="showPage('theaters')">Theaters</a>
+                <a href="#" onclick="showPage('bookings')" id="bookingsLink" style="display:none;">My Bookings</a>
+                <a href="#" onclick="showPage('login')" id="loginLink">Login</a>
+                <a href="#" onclick="showPage('signup')" id="signupLink">Sign Up</a>
+                <button onclick="logout()" id="logoutBtn" style="display:none;" class="btn btn-secondary">Logout</button>
+                <span id="userGreeting" style="display:none; color: white; margin-left: 10px;"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container main-content">
+        <!-- Login Page -->
+        <div id="loginPage" class="page" style="display:none;">
+            <div class="auth-card">
+                <h2>Login to BookMyShow</h2>
+                <form onsubmit="login(event)">
+                    <input type="email" id="loginEmail" placeholder="Email" required>
+                    <input type="password" id="loginPassword" placeholder="Password" required>
+                    <div id="loginError" class="error"></div>
+                    <button type="submit" class="btn btn-primary">Login</button>
+                </form>
+                <p class="link-text">Don't have an account? <a href="#" onclick="showPage('signup')">Sign up</a></p>
+            </div>
+        </div>
+
+        <!-- Signup Page -->
+        <div id="signupPage" class="page" style="display:none;">
+            <div class="auth-card">
+                <h2>Sign Up for BookMyShow</h2>
+                <form onsubmit="signup(event)">
+                    <input type="text" id="signupName" placeholder="Full Name" required>
+                    <input type="email" id="signupEmail" placeholder="Email" required>
+                    <input type="tel" id="signupPhone" placeholder="Phone Number" required>
+                    <input type="password" id="signupPassword" placeholder="Password (min 6 characters)" required minlength="6">
+                    <div id="signupError" class="error"></div>
+                    <div id="signupSuccess" class="success"></div>
+                    <button type="submit" class="btn btn-primary">Sign Up</button>
+                </form>
+                <p class="link-text">Already have an account? <a href="#" onclick="showPage('login')">Login</a></p>
+            </div>
+        </div>
+
+        <!-- Movies Page -->
+        <div id="moviesPage" class="page">
+            <h1>Now Showing</h1>
+            <div id="moviesList" class="movies-grid"></div>
+        </div>
+
+        <!-- Movie Detail Page -->
+        <div id="movieDetailPage" class="page" style="display:none;">
+            <div id="movieDetail"></div>
+        </div>
+
+        <!-- Theaters Page -->
+        <div id="theatersPage" class="page" style="display:none;">
+            <h1>Theaters</h1>
+            <div id="theatersList" class="theaters-list"></div>
+        </div>
+
+        <!-- Bookings Page -->
+        <div id="bookingsPage" class="page" style="display:none;">
+            <h1>My Bookings</h1>
+            <div id="bookingsList" class="bookings-list"></div>
+        </div>
+    </div>
+
+    <!-- Booking Modal -->
+    <div id="bookingModal" class="modal" style="display:none;">
+        <div class="modal-content">
+            <span class="close" onclick="closeBookingModal()">&times;</span>
+            <h2>Book Tickets</h2>
+            <div id="bookingDetails"></div>
+            <form onsubmit="confirmBooking(event)">
+                <label>Number of Seats:</label>
+                <input type="number" id="numberOfSeats" min="1" max="10" value="1" required>
+                
+                <label>Seat Numbers (comma separated, e.g., A1, A2):</label>
+                <input type="text" id="seatNumbers" placeholder="A1, A2, A3" required>
+                
+                <div id="totalAmount" class="total-amount"></div>
+                <div id="bookingError" class="error"></div>
+                
+                <div class="modal-actions">
+                    <button type="button" onclick="closeBookingModal()" class="btn btn-secondary">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Confirm Booking</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/movies.js"></script>
+    <script src="js/theaters.js"></script>
+    <script src="js/bookings.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
